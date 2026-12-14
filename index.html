@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uzum Mobile — logo concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--grape:#6a1fff;--deep:#2a0a66;--ink:#16121f;--paper:#f6f3fb;--leaf:#2fd27a;--mute:#5b556a}
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.5}
+header{padding:56px clamp(20px,5vw,72px) 24px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:end}
+header h1{font-family:Unbounded,sans-serif;font-weight:700;font-size:clamp(30px,4vw,54px);line-height:1.05;letter-spacing:-.02em}
+header p{max-width:46ch;color:var(--mute)}
+.dir{margin:28px clamp(20px,5vw,72px) 0;padding:clamp(24px,3vw,44px);border-radius:28px;background:#fff;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px}
+.dir h2{font-family:Unbounded,sans-serif;font-weight:500;font-size:22px}
+.dir .why{color:var(--mute);margin-top:8px;max-width:46ch}
+.hero{display:grid;place-items:center;aspect-ratio:4/3;border-radius:20px;background:var(--grape);margin-top:22px}
+.hero svg{width:44%}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start}
+.tile{border-radius:18px;display:grid;place-items:center;aspect-ratio:1;background:var(--paper)}
+.tile.dark{background:var(--ink)}
+.tile.wide{grid-column:span 2;aspect-ratio:auto;padding:34px 20px}
+.lock{display:flex;align-items:center;gap:14px}
+.lock svg{height:54px;width:auto}
+.word{font-family:Unbounded,sans-serif;font-weight:700;font-size:34px;letter-spacing:-.03em;line-height:1}
+.word span{font-weight:500;opacity:.55}
+.app{width:42%;aspect-ratio:1;border-radius:24%;background:var(--grape);display:grid;place-items:center;box-shadow:0 18px 40px -18px rgba(106,31,255,.6)}
+.app svg{width:62%}
+.sim{width:70%;aspect-ratio:85/54;border-radius:10px;background:linear-gradient(135deg,var(--grape),var(--deep));clip-path:polygon(0 0,86% 0,100% 22%,100% 100%,0 100%);position:relative;display:flex;align-items:end;padding:10%}
+.sim svg{position:absolute;right:10%;top:16%;width:26%}
+.sim .word{color:#fff;font-size:15px}
+footer{padding:40px clamp(20px,5vw,72px) 60px;color:var(--mute);font-size:14px}
+@media (max-width:860px){.dir{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>Uzum Mobile<br>logo concept</h1><p>Uzum means grape in Uzbek. Each direction joins the grape with the language of a mobile network: signal bars, radio waves, a SIM chip. Unofficial concept, not affiliated with Uzum.</p></header>
+<main id="dirs"></main>
+<footer>Concept by SFX Design Studio. Uzum is a trademark of its owner; this is a speculative design study.</footer>
+<script>
+// A: grape bunch that is also a signal pyramid (berries 3-2-1) with a wave for a stem
+const A = (c = '#fff', a = '#2fd27a') => `<svg viewBox="0 -10 120 142" fill="none"><g fill="${c}"><circle cx="24" cy="50" r="16"/><circle cx="60" cy="50" r="16"/><circle cx="96" cy="50" r="16"/><circle cx="42" cy="82" r="16"/><circle cx="78" cy="82" r="16"/><circle cx="60" cy="114" r="16"/></g><g stroke="${a}" stroke-width="7" stroke-linecap="round"><path d="M60 34 V22"/><path d="M62 10 A12 12 0 0 1 72 22"/><path d="M62 -3 A25 25 0 0 1 85 22"/></g></svg>`;
+// B: a single berry broadcasting, the waves draw the letter u
+const B = (c = '#fff', a = '#2fd27a') => `<svg viewBox="0 0 120 120" fill="none"><g stroke="${c}" stroke-width="11" stroke-linecap="round"><path d="M14 22 V60 a46 46 0 0 0 92 0 V22"/><path d="M38 34 V60 a22 22 0 0 0 44 0 V34" opacity=".6"/></g><circle cx="60" cy="58" r="10" fill="${a}"/></svg>`;
+// C: SIM chip whose six contacts are grapes
+const C = (c = '#fff', a = '#2fd27a') => `<svg viewBox="0 0 120 120" fill="none"><path d="M18 8 H84 L110 34 V104 a8 8 0 0 1 -8 8 H18 a8 8 0 0 1 -8 -8 V16 a8 8 0 0 1 8 -8Z" stroke="${c}" stroke-width="8" stroke-linejoin="round"/><g fill="${c}"><circle cx="38" cy="46" r="10"/><circle cx="60" cy="46" r="10"/><circle cx="82" cy="46" r="10"/><circle cx="49" cy="65" r="10"/><circle cx="71" cy="65" r="10"/></g><circle cx="60" cy="84" r="10" fill="${a}"/><path d="M60 36 V28" stroke="${a}" stroke-width="6" stroke-linecap="round"/></svg>`;
+const D = [
+  ['A · Signal bunch', 'Six berries stacked 3-2-1 read as a bunch of grapes and, at a glance, as signal strength. The stem sends out a wave.', A],
+  ['B · Berry on air', 'One green berry at the centre, two arcs around it. Together they draw a lowercase u and the shape of a broadcast.', B],
+  ['C · Grape SIM', 'The outline of a SIM card with grapes in place of the gold contacts. The one green berry is you, inside the network.', C],
+];
+document.getElementById('dirs').innerHTML = D.map(([t, w, f]) => `<section class="dir"><div><h2>${t}</h2><p class="why">${w}</p><div class="hero">${f()}</div></div><div class="grid">
+<div class="tile wide"><div class="lock">${f('#6a1fff', '#2fd27a')}<div class="word">uzum <span>mobile</span></div></div></div>
+<div class="tile dark"><div class="lock" style="flex-direction:column;gap:10px">${f('#fff', '#2fd27a').replace('<svg', '<svg style="height:64px;width:auto"')}<div class="word" style="color:#fff;font-size:22px">uzum <span>mobile</span></div></div></div>
+<div class="tile"><div class="app">${f()}</div></div>
+<div class="tile wide" style="background:#ece6f8"><div class="sim">${f()}<div class="word">uzum <span>mobile</span></div></div></div>
+</div></section>`).join('');
+</script>
+</body>
+</html>
